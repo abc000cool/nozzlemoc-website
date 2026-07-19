@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nozzlemoc — supersonic nozzle design, proven to the digit</title>
+<meta name="description" content="An open, tested, MIT-licensed Method-of-Characteristics reference implementation for supersonic nozzle design — validated to the digit, with a Pareto atlas and quantified uncertainty.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#04070c;}
+a{color:#67e8f9;} a:hover{color:#c3f4ff;}
+::selection{background:rgba(103,232,249,0.25);}
+@keyframes nozShimmer{0%{opacity:0;transform:translateY(16px);text-shadow:-5px 0 rgba(255,90,90,0.5),5px 0 rgba(90,160,255,0.5);}100%{opacity:1;transform:none;text-shadow:0 0 0 rgba(0,0,0,0);}}
+@keyframes nozPulse{0%,100%{opacity:0.35;}50%{opacity:0.9;}}
+.noz-btn{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:0.06em;padding:14px 24px;border:1px solid rgba(103,232,249,0.4);border-radius:2px;color:#d7f2fa;text-decoration:none;transition:background 0.2s,border-color 0.2s,color 0.2s;}
+.noz-btn:hover{background:rgba(103,232,249,0.12);border-color:rgba(103,232,249,0.8);color:#ffffff;}
+</style>
+<script>
+window.__NOZ_TWEAKS = { accent: '#67e8f9', density: 1, bloom: true };
+</script>
+<script type="module" src="./nozzle-engine.js"></script>
+</head>
+<body>
+<div style="background:#04070c;color:#dce8f2;font-family:'Space Grotesk',sans-serif;position:relative;">
+  <canvas id="noz-canvas" style="position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0;background:radial-gradient(ellipse at 50% 40%, #08111b 0%, #04070c 70%);"></canvas>
+  <div style="position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none;">
+    <div style="width:2px;height:56vh;background:rgba(150,190,210,0.14);position:relative;border-radius:2px;">
+      <div id="noz-rail-fill" data-accent="bg" style="position:absolute;top:0;left:0;width:2px;height:0%;background:#67e8f9;box-shadow:0 0 8px #67e8f9;border-radius:2px;"></div>
+    </div>
+    <div id="noz-chnum" data-accent="1" style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.1em;color:#67e8f9;">01</div>
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#44555f;">/ 08</div>
+  </div>
+
+  <section style="position:relative;z-index:1;height:230vh;">
+    <div style="position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 6vw;pointer-events:none;box-sizing:border-box;">
+      <div data-accent="1" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.35em;color:#67e8f9;">OPEN-SOURCE · METHOD OF CHARACTERISTICS</div>
+      <h1 style="margin:14px 0 0;font-size:clamp(64px,11vw,152px);font-weight:700;letter-spacing:-0.045em;line-height:1;color:#eef7fc;text-shadow:0 0 46px rgba(103,232,249,0.3);">nozzlemoc</h1>
+      <p style="margin:22px 0 0;font-size:clamp(17px,1.8vw,22px);color:#9fb4c2;font-weight:400;">Supersonic nozzle design, proven to the digit.</p>
+      <div style="margin-top:14px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5d7484;">$ every figure and number regenerates from a clean clone</div>
+      <div style="position:absolute;bottom:36px;left:50%;transform:translateX(-50%);font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.3em;color:#5d7484;animation:nozPulse 2.4s ease-in-out infinite;">SCROLL ↓</div>
+    </div>
+  </section>
+
+  <section style="position:relative;z-index:1;height:190vh;">
+    <div style="position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 8vw;pointer-events:none;box-sizing:border-box;">
+      <div data-accent="1" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.3em;color:#67e8f9;">02 · WHAT IS MOC</div>
+      <h2 data-shimmer="1" style="margin:16px 0 0;font-size:clamp(36px,4.6vw,60px);font-weight:600;letter-spacing:-0.02em;line-height:1.05;color:#e9f4fa;max-width:620px;text-wrap:balance;">A 1908 method, finally done right.</h2>
+      <p style="margin:22px 0 0;font-size:clamp(15px,1.4vw,19px);line-height:1.65;color:#93a9b8;max-width:560px;text-wrap:pretty;">The method of characteristics turns supersonic flow into geometry — waves are lines, design means canceling them. nozzlemoc is a tested, MIT-licensed reference implementation with boundary-layer correction, a design atlas, and quantified uncertainty.</p>
+    </div>
+  </section>
+
+  <section style="position:relative;z-index:1;height:190vh;">
+    <div style="position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 8vw;pointer-events:none;box-sizing:border-box;">
+      <div data-accent="1" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.3em;color:#67e8f9;">03 · VALIDATION</div>
+      <h2 data-shimmer="1" style="margin:16px 0 0;font-size:clamp(32px,4vw,52px);font-weight:600;letter-spacing:-0.02em;line-height:1.08;color:#e9f4fa;max-width:680px;text-wrap:balance;">Anchored to 70 years of aerospace ground truth.</h2>
+      <div style="margin-top:52px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:44px 56px;max-width:820px;width:100%;">
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <span data-count="0.011" data-decimals="3" data-suffix="%" style="font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;font-size:clamp(38px,4.6vw,62px);color:#eef7fc;text-shadow:0 0 24px rgba(103,232,249,0.4);">0.011%</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:1.5;color:#7c94a4;">vs textbook benchmark tables</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <span data-count="0.1" data-decimals="1" data-suffix="%" style="font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;font-size:clamp(38px,4.6vw,62px);color:#eef7fc;text-shadow:0 0 24px rgba(103,232,249,0.4);">0.1%</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:1.5;color:#7c94a4;">vs Sivells&#8217; AEDC CONTUR code</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <span data-count="0.09" data-decimals="2" data-prefix="&#8722;" data-suffix="%" style="font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;font-size:clamp(38px,4.6vw,62px);color:#eef7fc;text-shadow:0 0 24px rgba(103,232,249,0.4);">&#8722;0.09%</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:1.5;color:#7c94a4;">recovering a 1952 NACA Mach-10 nozzle across a 450-throat-radii march (NACA TN-2711)</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <span data-count="2.5" data-decimals="1" data-prefix="1&#8211;" data-suffix="%" style="font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;font-size:clamp(38px,4.6vw,62px);color:#eef7fc;text-shadow:0 0 24px rgba(103,232,249,0.4);">1&#8211;2.5%</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:1.5;color:#7c94a4;">vs SU2 Euler CFD, with grid convergence</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="position:relative;z-index:1;height:190vh;">
+    <div style="position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 8vw;pointer-events:none;box-sizing:border-box;">
+      <div data-accent="1" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.3em;color:#67e8f9;">04 · HEADLINE RESULT</div>
+      <div data-count="0.550" data-decimals="3" style="margin-top:10px;font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;font-size:clamp(88px,15vw,200px);line-height:1;color:#fff;text-shadow:0 0 60px rgba(103,232,249,0.45);">0.550</div>
+      <h2 data-shimmer="1" style="margin:18px 0 0;font-size:clamp(28px,3.4vw,44px);font-weight:600;letter-spacing:-0.02em;line-height:1.12;color:#e9f4fa;max-width:720px;text-wrap:balance;">The textbook half-turning rule fails in 3D — by exactly 45%.</h2>
+      <p style="margin:20px 0 0;font-size:clamp(14px,1.3vw,18px);line-height:1.65;color:#93a9b8;max-width:620px;text-wrap:pretty;">A planar nozzle turns the flow the full &#957;/2. The axisymmetric one stops at 55% — and that same ratio, 0.550, marks the stability boundary for every gas tested (&#947; = 1.15 &#8594; 1.67). A universal constant hiding in a 60-year-old design method.</p>
+    </div>
+  </section>
+
+  <section style="position:relative;z-index:1;height:190vh;">
+    <div style="position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;text-align:right;padding:0 10vw 0 8vw;pointer-events:none;box-sizing:border-box;">
+      <div data-accent="1" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.3em;color:#67e8f9;">05 · MESH CONVERGENCE</div>
+      <h2 data-shimmer="1" style="margin:16px 0 0;font-size:clamp(36px,4.6vw,60px);font-weight:600;letter-spacing:-0.02em;line-height:1.05;color:#e9f4fa;max-width:600px;text-wrap:balance;">Refine the mesh, shrink the envelope.</h2>
+      <p style="margin:22px 0 0;font-size:clamp(15px,1.4vw,19px);line-height:1.65;color:#93a9b8;max-width:540px;text-wrap:pretty;">Naive wave-cancellation designs have no mesh-converged stable limit — coarse grids flatter them. Stability claims should be quoted at a stated resolution.</p>
+      <div style="margin-top:18px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5d7484;">exit Mach &#215; mesh resolution &#8594; stability envelope</div>
+    </div>
+  </section>
+
+  <section style="position:relative;z-index:1;height:190vh;">
+    <div style="position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:0 8vw 12vh;pointer-events:none;box-sizing:border-box;">
+      <div data-accent="1" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.3em;color:#67e8f9;">06 · THE ATLAS</div>
+      <h2 data-shimmer="1" style="margin:16px 0 0;font-size:clamp(36px,4.6vw,60px);font-weight:600;letter-spacing:-0.02em;line-height:1.05;color:#e9f4fa;max-width:600px;">Every nozzle, one map.</h2>
+      <p style="margin:22px 0 0;font-size:clamp(15px,1.4vw,19px);line-height:1.65;color:#93a9b8;max-width:560px;text-wrap:pretty;">A reproducible Pareto atlas — length vs vacuum thrust coefficient, across Mach and &#947;. Truncated ideal contours win on efficiency, and the minimum-length nozzle is never optimal.</p>
+      <div style="margin-top:18px;display:flex;gap:22px;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;font-size:12px;">
+        <span style="color:#67e8f9;">&#9679; truncated ideal</span>
+        <span style="color:#ffb454;">&#9679; thrust-optimized bell</span>
+        <span style="color:#a78bfa;">&#9679; minimum-length</span>
+      </div>
+    </div>
+  </section>
+
+  <section style="position:relative;z-index:1;height:190vh;">
+    <div style="position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 8vw;pointer-events:none;box-sizing:border-box;">
+      <div data-accent="1" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.3em;color:#67e8f9;">07 · UNCERTAINTY</div>
+      <h2 data-shimmer="1" style="margin:16px 0 0;font-size:clamp(32px,4.2vw,54px);font-weight:600;letter-spacing:-0.02em;line-height:1.08;color:#e9f4fa;max-width:640px;text-wrap:balance;">We measured what matters — and admitted what we can&#8217;t.</h2>
+      <p style="margin:22px 0 0;font-size:clamp(15px,1.4vw,19px);line-height:1.65;color:#93a9b8;max-width:580px;text-wrap:pretty;">Global sensitivity over 8,192 boundary-layer simulations: exit Mach number and truncation control the boundary layer once properly nondimensionalized. The dominant modeling uncertainty — the cooled-wall shape factor, a 2&#215; spread between classic methods — is quantified, not hidden.</p>
+    </div>
+  </section>
+
+  <section style="position:relative;z-index:1;height:150vh;">
+    <div style="position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 8vw;pointer-events:none;box-sizing:border-box;">
+      <div data-accent="1" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.35em;color:#67e8f9;">DESIGN MEANS CANCELING WAVES</div>
+      <div style="margin-top:14px;font-size:clamp(52px,9vw,120px);font-weight:700;letter-spacing:-0.045em;line-height:1;color:#eef7fc;text-shadow:0 0 46px rgba(103,232,249,0.3);">nozzlemoc</div>
+      <div style="margin-top:44px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center;pointer-events:auto;">
+        <a class="noz-btn" href="https://github.com/abc000cool/nozzlemoc/blob/main/paper/main.tex">Read the paper</a>
+        <a class="noz-btn" href="https://github.com/abc000cool/nozzlemoc">GitHub — MIT</a>
+        <a class="noz-btn" href="https://doi.org/10.5281/zenodo.21438122">Archived data · DOI 10.5281/zenodo.21438122</a>
+      </div>
+      <div style="margin-top:64px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.08em;color:#55707f;">50+ automated tests &#183; every figure regenerates from a clean clone &#183; 6 manifested datasets</div>
+    </div>
+  </section>
+</div>
+</body>
+</html>
