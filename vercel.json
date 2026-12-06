@@ -1,5 +1,15 @@
 {
   "redirects": [
-    { "source": "/paper.pdf", "destination": "https://www.anshpathak.us/research/nozzlemoc.pdf", "permanent": false }
+    {
+      "source": "/paper.pdf",
+      "destination": "https://www.anshpathak.us/research/nozzlemoc.pdf",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/ansh-pathak",
+      "destination": "/ansh-pathak.html"
+    }
   ]
 }
